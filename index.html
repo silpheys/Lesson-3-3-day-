@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урок 3: Дети — Умная учеба с ИИ</title>
+    <!-- Подключение шрифтов Space Grotesk (заголовки) и Plus Jakarta Sans (текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. БАЗОВАЯ НАСТРОЙКА И СБРОС СТИЛЕЙ */
+        * {
+            box-sizing: border-box;
+        }
+
+        p {
+            margin: 0;
+            margin-bottom: 12px;
+        }
+
+        body {
+            background-color: #020408;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* 1.1 КОНТЕЙНЕР СЛАЙДА (ФИКСИРОВАННЫЙ РАЗМЕР 1280x720) */
+        .slide-container {
+            align-items: center;
+            background-color: #070a13; /* Темный футуристичный сине-серый фон */
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            display: none;
+            flex-direction: column;
+            height: 720px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px 80px;
+            position: relative;
+            width: 1280px;
+        }
+
+        /* Активный слайд */
+        .slide-container.active {
+            display: flex !important;
+        }
+
+        /* Декоративные фоновые элементы (Геймифицированное свечение Lime & Orange) */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(132, 204, 22, 0.1) 0%, rgba(132, 204, 22, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.08) 0%, rgba(249, 115, 22, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 2. ТИПОГРАФИКА ДЛЯ ГЕЙМЕРСКОГО/КИБЕР СТИЛЯ */
+        .slide-container h1,
+        .slide-container h2,
+        .slide-container h3 {
+            color: #f8fafc;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .slide-container p,
+        .slide-container li,
+        .slide-container .subtitle,
+        .slide-container .number-label,
+        .slide-container th,
+        .slide-container td {
+            color: #cbd5e1;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .slide-container h1 {
+            font-size: 54px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            color: #f8fafc;
+        }
+
+        .slide-container .slide-title {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 35px;
+            text-align: left;
+            width: 100%;
+            color: #f8fafc;
+            border-left: 5px solid #84cc16; /* Кибер-лайм акцент */
+            padding-left: 15px;
+        }
+
+        .slide-container h3 {
+            font-size: 26px;
+            color: #84cc16;
+            margin-bottom: 12px;
+        }
+
+        .slide-container .subtitle {
+            font-size: 22px;
+            margin-top: 15px;
+            color: #94a3b8;
+            max-width: 850px;
+        }
+
+        .slide-container .content-area {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* 3. ШАБЛОНЫ ПРЕЗЕНТАЦИОННЫХ МАКЕТОВ */
+
+        /* Заглавный Слайд */
+        .title-layout {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .title-layout .tag {
+            background-color: rgba(132, 204, 22, 0.1);
+            color: #84cc16;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(132, 204, 22, 0.3);
+        }
+
+        /* Разделитель Секций */
+        .section-title-layout {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .section-title-layout hr {
+            border: none;
+            height: 4px;
+            background: linear-gradient(90deg, #84cc16, #f97316);
+            width: 120px;
+            margin-bottom: 25px;
+            border-radius: 2px;
+        }
+
+        .section-title-layout h2 {
+            font-size: 56px;
+            color: #f8fafc;
+            margin-bottom: 15px;
+        }
+
+        /* Две симметричные плитки */
+        .two-column.tiled {
+            align-items: stretch;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .two-column.tiled > div {
+            background-color: #0f1424;
+            border: 1px solid #1e294b;
+            border-radius: 12px;
+            padding: 35px;
+            transition: border-color 0.3s ease;
+        }
+
+        .two-column.tiled > div:hover {
+            border-color: rgba(132, 204, 22, 0.4);
+        }
+
+        .two-column.tiled h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .two-column.tiled ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .two-column.tiled li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+        }
+
+        .two-column.tiled li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: #84cc16;
+        }
+
+        /* Плитки с Иконками */
+        .tiled-content {
+            align-items: stretch;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .tile {
+            align-items: center;
+            background-color: #0f1424;
+            border-radius: 12px;
+            border: 1px solid #1e294b;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: flex-start;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .tile .icon {
+            color: #84cc16;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        /* Списки со Стильными Иконками */
+        .bullet-list {
+            width: 100%;
+            max-width: 950px;
+        }
+
+        .bullet-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 55px;
+            margin-bottom: 20px;
+        }
+
+        .bullet-list i {
+            position: absolute;
+            left: 5px;
+            top: 4px;
+            font-size: 26px;
+            color: #84cc16;
+        }
+
+        .bullet-list li strong {
+            color: #f8fafc;
+            font-size: 20px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        /* Изображение и Текст */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .case-box {
+            background-color: #0f1424;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ef4444;
+        }
+
+        .case-box.success {
+            border-left-color: #10b981;
+        }
+
+        .case-box h4 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ef4444;
+        }
+
+        .case-box.success h4 {
+            color: #10b981;
+        }
+
+        .case-box p {
+            color: #cbd5e1;
+            font-size: 16px;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .image-wrapper {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 380px;
+            border: 1px solid #1e294b;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Выделенные Цифры (Крупный Фокус) */
+        .highlight-numbers-layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+        }
+
+        .highlight-numbers-layout > div:first-child {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .highlight-numbers-layout .number {
+            font-size: 130px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1;
+            background: linear-gradient(135deg, #84cc16, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .highlight-numbers-layout .number-label {
+            font-size: 22px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Таблицы */
+        .table-layout {
+            width: 100%;
+        }
+
+        .table-layout table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-layout th {
+            background-color: #0f1424;
+            color: #f8fafc;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 2px solid #1e294b;
+        }
+
+        .table-layout td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #1e294b;
+            color: #cbd5e1;
+            font-size: 16px;
+        }
+
+        .table-layout tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Стилизованные блоки кода */
+        .code-box {
+            background-color: #04060c;
+            border: 1px solid #18223f;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            color: #a3e635;
+            font-size: 16px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            width: 100%;
+        }
+
+        /* Цитаты */
+        .quote-layout {
+            margin: 0 auto;
+            text-align: center;
+            width: 85%;
+        }
+
+        .quote-layout blockquote {
+            color: #f8fafc;
+            font-size: 38px;
+            font-weight: 500;
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.4;
+            margin: 0 0 25px 0;
+            padding: 0 40px;
+            position: relative;
+        }
+
+        .quote-layout blockquote::before,
+        .quote-layout blockquote::after {
+            color: #84cc16;
+            content: '"';
+            font-size: 100px;
+            line-height: 0;
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .quote-layout blockquote::before {
+            left: -20px;
+            top: 30px;
+        }
+
+        .quote-layout blockquote::after {
+            bottom: -10px;
+            right: -20px;
+        }
+
+        .quote-layout cite {
+            color: #94a3b8;
+            font-size: 20px;
+            font-style: normal;
+        }
+
+        /* Q&A Макет */
+        .qa-layout {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            align-self: center;
+        }
+
+        .qa-layout h2 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #84cc16, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .qa-layout .contact-info {
+            color: #94a3b8;
+            font-size: 20px;
+            margin-top: 40px;
+            border-top: 1px solid #1e294b;
+            padding-top: 20px;
+            width: 60%;
+        }
+
+        /* Таймер обратного отсчета */
+        .timer-display {
+            font-size: 110px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: #84cc16;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(132, 204, 22, 0.3);
+        }
+
+        /* ИНТЕРАКТИВНОЕ УПРАВЛЕНИЕ (ТЕМНАЯ СТИЛЬНАЯ ПАНЕЛЬ) */
+        .presentation-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(10, 15, 30, 0.95);
+            border: 1px solid #84cc16;
+            border-radius: 30px;
+            padding: 10px 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .presentation-controls button {
+            background: none;
+            border: none;
+            color: #f8fafc;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .presentation-controls button:hover {
+            color: #84cc16;
+        }
+
+        .presentation-controls .slide-counter {
+            color: #94a3b8;
+            font-size: 14px;
+            border-left: 1px solid #1e294b;
+            border-right: 1px solid #1e294b;
+            padding: 0 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Слайд 1: Главный Титульный -->
+<div class="slide-container active" id="slide1">
+    <div class="title-layout">
+        <div class="tag">Марафон по ИИ: День 3</div>
+        <h1>Урок 3: Умная учеба с ИИ</h1>
+        <p class="subtitle">Как подростку сдавать домашки в 10 раз быстрее, готовиться к контрольным без зубрежки и использовать ИИ на 100%.</p>
+    </div>
+</div>
+
+<!-- Слайд 2: Технические правила -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">Регламент третьего дня</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-gamepad"></i></div>
+                <h3>Новые правила учебы</h3>
+                <p>Мы разберем, как сделать ИИ своим умным союзником, а не просто копировать ответы.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Быстрые результаты</h3>
+                <p>Покажем инструменты, которые превратят 3 часа мучений над книгой в 15 минут удовольствия.</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-user-graduate"></i></div>
+                <h3>Реальные кейсы</h3>
+                <p>Вся практика построена на школьной программе — от биологии до физики и истории.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 3: Философия "Учись умно" -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">Философия Study Smart</h2>
+    <div class="content-area">
+        <div class="quote-layout">
+            <blockquote>Зубрежка мертва. Запоминание сухих текстов больше не дает преимуществ. Главное качество нового времени — это умение находить суть, анализировать и правильно использовать инструменты.</blockquote>
+            <cite>ИИ — это ваш персональный суперкомпьютер для получения знаний.</cite>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 4: Твой личный ИИ-репетитор -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">Ваш карманный репетитор</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>Почему ИИ идеален для учебы?</h3>
+                <p>Нейросеть никогда не устает, не злится за глупые вопросы и знает ответы абсолютно на всё.</p>
+                <div class="bullet-list" style="margin-top: 20px;">
+                    <ul>
+                        <li><i class="fa-solid fa-graduation-cap"></i> <strong>Бесконечное терпение</strong> — можно просить объяснить тему хоть 50 раз подряд.</li>
+                        <li><i class="fa-solid fa-language"></i> <strong>Любые аналогии</strong> — объяснит физику через любимую игру, фильм или сериал.</li>
+                        <li><i class="fa-solid fa-dumbbell"></i> <strong>Тренажер для мозга</strong> — сам создаст тесты перед реальной контрольной.</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/11808670615781540957_0" alt="Futuristic robotic helper assistant in a high-tech study desk digital illustration">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 5: Знакомство с NotebookLM -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">NotebookLM от Google</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3><i class="fa-solid fa-book-open" style="color: #84cc16;"></i> Что это такое?</h3>
+                <p>Это бесплатный сервис от Google, который создан специально для работы с вашими учебниками, лекциями и PDF-файлами.</p>
+                <ul>
+                    <li>Никаких выдуманных фактов (галлюцинаций) — ИИ берет данные строго из загруженного файла.</li>
+                    <li>Автоматически понимает сложные схемы, графики и огромные тексты.</li>
+                </ul>
+            </div>
+            <div>
+                <h3><i class="fa-solid fa-arrow-up-from-bracket" style="color: #f97316;"></i> Как это работает?</h3>
+                <p>Простейший алгоритм использования:</p>
+                <ul>
+                    <li><strong>Загрузка:</strong> Загружаете учебник, ссылку на сайт или конспект.</li>
+                    <li><strong>Работа:</strong> Задаете любые вопросы и мгновенно получаете точный ответ с указанием страниц.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 6: Фишка 1: "Объясни мне, как будто мне 10 лет" -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">Фишка 1: Метод Фейнмана с ИИ</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>Пойми сложную тему за минуту</h3>
+                <p>Если учебник написан скучным языком, попросите ИИ сделать перевод на человеческий.</p>
+                <p style="margin-top: 15px; color: #84cc16; font-weight: 600;">Пример задания:</p>
+                <p>«Объясни мне закон всемирного тяготения через аналогию со способностями персонажей в Minecraft».</p>
+                <p>Сложные физические формулы мгновенно превращаются в понятный игровой лор!</p>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/16410490183787663530_0" alt="Vibrant dynamic neon background showing connections abstract vector illustration">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 7: Фишка 2: ИИ-подкаст (Audio Overview) -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">Фишка 2: Audio Overview</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li>
+                    <i class="fa-solid fa-headphones-simple"></i>
+                    <strong>Превратите параграф в живой подкаст:</strong>
+                    <p>NotebookLM умеет в один клик создавать полноценное англоязычное аудио-шоу, в котором мужчина и женщина весело и эмоционально обсуждают ваш реферат или главу учебника.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-star"></i>
+                    <strong>Двойная выгода для подростков:</strong>
+                    <p>Вы не только идеально запоминаете материал перед уроком по дороге в школу, но и круто прокачиваете понимание английского языка на слух (Listening).</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 8: Фишка 3: Active Recall (Твой личный тренажер) -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">Фишка 3: Своя тестовая лаборатория</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li>
+                    <i class="fa-solid fa-list-check"></i>
+                    <strong>Создание квизов за 5 секунд:</strong>
+                    <p>Больше не нужно просить родителей проверить ваши знания перед контрольной. Загрузите параграф в NotebookLM и нажмите кнопку «Создать тест» (Quiz).</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <strong>Карточки для запоминания:</strong>
+                    <p>ИИ вытащит из скучного текста все даты, сложные термины, формулы и соберет из них интерактивные карточки для быстрого повторения.</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 9: ChatGPT и Claude: Борьба с плагиатом -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">Прощай, скучный копипаст!</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>Как писать рефераты правильно?</h3>
+                <p>Если вы просто скопируете текст из Википедии, учитель сразу поймет это по стилю.</p>
+                <p style="margin-top: 15px; color: #84cc16; font-weight: 600;">Используйте ИИ как соавтора:</p>
+                <p>1. Попросите накидать 5 уникальных тем для проекта.</p>
+                <p>2. Создайте подробный план реферата.</p>
+                <p>3. Напишите текст вашим живым языком на основе структуры ИИ.</p>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/1656563959843372564_0" alt="Futuristic abstract tech neon structure background">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 10: Фишка 4: Промпт "Марья Ивановна" -->
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">Фишка 4: "Строгая учительница"</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li>
+                    <i class="fa-solid fa-user-tie"></i>
+                    <strong>Найдите ошибки до сдачи работы:</strong>
+                    <p>Используйте секретный промпт, чтобы проверить себя и застраховаться от плохой оценки.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-code"></i>
+                    <strong>Промпт проверки:</strong>
+                    <p>«Действуй как строгая учительница. Проверь мой реферат по ссылке/тексту ниже. Найди в нем логические ошибки, орфографию, воду и скажи, за какие моменты мне могут снизить оценку».</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 11: Фишка 5: Слайд-мастер за 2 минуты -->
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">Фишка 5: Идеальная презентация</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li>
+                    <i class="fa-solid fa-display"></i>
+                    <strong>Быстрое проектирование слайдов:</strong>
+                    <p>Самое долгое при создании школьной презентации — это придумывать, что написать на слайдах и что говорить ртом во время защиты.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <strong>Скрипт защиты:</strong>
+                    <p>Попросите ИИ: «Напиши структуру слайдов для презентации по теме Х. Для каждого слайда напиши краткий заголовок, тезисы на экран и подробный текст защиты, который я буду зачитывать».</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 12: Ошибки: Как делать НЕЛЬЗЯ -->
+<div class="slide-container" id="slide12">
+    <h2 class="slide-title">Учеба с ИИ: Главные ошибки</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="case-box">
+                <h4>Слепое копирование (БЫЛО):</h4>
+                <p>Списать домашку один в один, не прочитав ни строчки. Получить двойку у доски за то, что не можешь объяснить значение сгенерированных заумных слов.</p>
+            </div>
+            <div class="case-box success">
+                <h4>Умное использование (СТАЛО):</h4>
+                <p>Попросить ИИ разобрать сложное решение по шагам. Разобраться в теме самостоятельно за 5 минут и защитить работу перед всем классом на отлично.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 13: Золотое правило школьника новой эры -->
+<div class="slide-container" id="slide13">
+    <h2 class="slide-title">Главный закон ИИ-учебы</h2>
+    <div class="content-area">
+        <div class="quote-layout">
+            <blockquote style="font-size: 40px; color: #84cc16;">«ИИ должен работать в твоей голове, а не вместо твоей головы»</blockquote>
+            <cite>Используй ИИ как тренера, чтобы стать самым умным и быстрым в своем классе.</cite>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 14: Экватор: Вопросы и кофе -->
+<div class="slide-container" id="slide14">
+    <h2 class="slide-title">Экватор: Вопросы и кофе</h2>
+    <div class="content-area">
+        <div class="highlight-numbers-layout">
+            <div>
+                <div class="timer-display" id="timer">05:00</div>
+                <div class="number-label">минут перерыв</div>
+            </div>
+            <div style="max-width: 50%;">
+                <h3>Половина пути пройдена</h3>
+                <p>Немного разомнитесь, налейте чаю. А во втором блоке мы разберем живые интерфейсы NotebookLM и научимся настраивать крутые автоматические квизы!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 15: Живая практика -->
+<div class="slide-container" id="slide15">
+    <div class="section-title-layout">
+        <hr>
+        <h2>Блок 2: Практическая лаборатория</h2>
+        <p class="subtitle" style="text-align: center;">Заходим в NotebookLM и ChatGPT. В реальном времени разбираем сложные темы из школьных учебников.</p>
+    </div>
+</div>
+
+<!-- Слайд 16: Демонстрация: Загрузка учебника -->
+<div class="slide-container" id="slide16">
+    <h2 class="slide-title">Шаг 1: Загрузка материалов</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>Куда нажимать?</h3>
+                <p>1. Заходим на сайт NotebookLM.</p>
+                <p>2. Создаем блокнот «Биология 9 класс».</p>
+                <p>3. Загружаем нужный PDF-файл параграфа или вставляем ссылку на статью.</p>
+                <p style="margin-top: 15px; color: #84cc16; font-weight: 600;">Теперь этот документ становится вашим личным изолированным ИИ-пространством!</p>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/1656563959843372564_0" alt="Sleek glowing digital grid representation abstract background graphic">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 17: Демонстрация: Создание квиза -->
+<div class="slide-container" id="slide17">
+    <h2 class="slide-title">Шаг 2: Тестируем свои знания</h2>
+    <div class="content-area">
+        <div class="code-box">«Изучи загруженный параграф по биологии. Составь для меня интерактивный тест из 5 сложных вопросов с вариантами ответов (A, B, C, D). Не показывай правильные ответы сразу. Давай решать по очереди: я отвечаю на первый вопрос, ты проверяешь и только потом задаешь второй»</div>
+    </div>
+</div>
+
+<!-- Слайд 18: Демонстрация: Работа с подкастами -->
+<div class="slide-container" id="slide18">
+    <h2 class="slide-title">Шаг 3: Как запустить ИИ-подкаст</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li>
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <strong>Кнопка «Generate Audio»:</strong>
+                    <p>Справа в меню NotebookLM найдите блок «Audio Overview» и нажмите кнопку запуска. Генерация займет около 2–3 минут.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-circle-down"></i>
+                    <strong>Скачайте и слушайте в пути:</strong>
+                    <p>Готовый аудиофайл можно скачать прямо на телефон и слушать в наушниках по пути на тренировку или в школу.</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 19: Пример фактчекинга в ChatGPT -->
+<div class="slide-container" id="slide19">
+    <h2 class="slide-title">Проверка ИИ на честность</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <strong>ИИ умеет уверенно врать (галлюцинировать):</strong>
+                    <p>Никогда не доверяйте историческим датам и научным фактам из ChatGPT на 100%. Всегда проверяйте сложные моменты.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    <strong>Как делать фактчекинг:</strong>
+                    <p>Попросите Claude или ChatGPT: «Приведи ссылки на авторитетные источники или энциклопедии, подтверждающие этот исторический факт».</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 20: Создание проектов по шагам -->
+<div class="slide-container" id="slide20">
+    <h2 class="slide-title">Как сдать проект на максимум?</h2>
+    <div class="content-area">
+        <div class="table-layout">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Этап проекта</th>
+                        <th>Чем поможет ИИ</th>
+                        <th>Ваш результат</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Выбор темы</strong></td>
+                        <td style="color: #84cc16;">Генерирует 5 цепляющих тем.</td>
+                        <td>Оригинальный проект, которого нет у одноклассников.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Сбор фактов</strong></td>
+                        <td style="color: #f97316;">Сжимает гигантские научные статьи.</td>
+                        <td>Только самое мясо без воды и лишнего чтения.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Защита проекта</strong></td>
+                        <td style="color: #84cc16;">Пишет яркий скрипт для выступления.</td>
+                        <td>Уверенная защита, хорошая оценка и аплодисменты.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 21: Экономия времени: Результаты -->
+<div class="slide-container" id="slide21">
+    <h2 class="slide-title">Сколько времени вы сэкономите?</h2>
+    <div class="content-area">
+        <div class="highlight-numbers-layout">
+            <div>
+                <div class="number">~15</div>
+                <div class="number-label">минут на домашку</div>
+            </div>
+            <div style="max-width: 50%;">
+                <h3>Освободи время для жизни!</h3>
+                <p>Вместо бесконечной и нудной зубрежки по вечерам вы тратите считанные минуты на разбор сути темы.</p>
+                <p>Остальное время можно смело тратить на спорт, общение с друзьями, компьютерные игры или свои творческие проекты!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 22: Итоги урока -->
+<div class="slide-container" id="slide22">
+    <h2 class="slide-title">Итоги третьего дня</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li><i class="fa-solid fa-square-check"></i> <strong>NotebookLM — революция в учебе</strong>. Работает строго по вашим учебникам без выдумок.</li>
+                <li><i class="fa-solid fa-square-check"></i> <strong>ИИ-подкасты (Audio Overview)</strong> позволяют учить школьные темы на слух.</li>
+                <li><i class="fa-solid fa-square-check"></i> <strong>Промпт "Марья Ивановна"</strong> найдет все слабые места в реферате перед сдачей.</li>
+                <li><i class="fa-solid fa-square-check"></i> <strong>Умный соавтор</strong>. Используйте ИИ для структуры слайдов и планов проектов.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 23: ИИ-грамотность — твое будущее -->
+<div class="slide-container" id="slide23">
+    <h2 class="slide-title">ИИ-грамотность: Твой суперсилы</h2>
+    <div class="content-area">
+        <div class="quote-layout">
+            <blockquote style="font-size: 38px;">«Технологии развиваются быстрее, чем меняется школьная программа. Тот, кто научится дружить с ИИ уже сегодня, завтра будет вне конкуренции в любой профессии».</blockquote>
+            <cite>Будущее принадлежит тем, кто умеет управлять алгоритмами.</cite>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 24: Домашнее задание -->
+<div class="slide-container" id="slide24">
+    <h2 class="slide-title">Домашнее задание</h2>
+    <div class="content-area">
+        <div class="bullet-list">
+            <ul>
+                <li>
+                    <i class="fa-solid fa-circle-1" style="color: #84cc16;"></i>
+                    <strong>Зарегистрируйся в NotebookLM</strong>
+                    <p>Зайди на сайт сервиса под своим Google-аккаунтом.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-circle-2" style="color: #84cc16;"></i>
+                    <strong>Загрузи параграф учебника</strong>
+                    <p>Возьми любую сложную тему, которую сейчас проходите в школе, загрузи ее и создай ИИ-тест.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-circle-3" style="color: #84cc16;"></i>
+                    <strong>Создай и послушай ИИ-подкаст</strong>
+                    <p>Запусти Audio Overview, послушай обсуждение темы и скинь скриншот своего блокнота в наш чат.</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 25: Ответы на вопросы -->
+<div class="slide-container" id="slide25">
+    <div class="qa-layout">
+        <h2>Вопросы и ответы!</h2>
+        <p class="subtitle" style="text-align: center;">Мы разобрали NotebookLM и секреты умной учебы. Напишите в чат, если у вас не получается загрузить файл или запустить подкаст!</p>
+        <div class="contact-info">
+            Спикер отвечает на ваши вопросы прямо сейчас в прямом эфире.
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 26: Финал марафона -->
+<div class="slide-container" id="slide26">
+    <div class="qa-layout">
+        <h2>Поздравляем с прохождением марафона!</h2>
+        <p class="subtitle" style="text-align: center;">Вы проделали огромную работу за эти три дня.</p>
+        <div class="contact-info">
+            Используйте полученные знания каждый день, развивайтесь и приручайте нейросети. Удачи в учебе и проектах!
+        </div>
+    </div>
+</div>
+
+<!-- Слайд 27: Контакты и полезные ссылки -->
+<div class="slide-container" id="slide27">
+    <div class="qa-layout">
+        <h2>Остаемся на связи</h2>
+        <p class="subtitle" style="text-align: center;">Все полезные инструкции, промпты и чит-листы вы найдете в нашем Telegram-канале.</p>
+        <div class="contact-info">
+            Ссылка на канал и чат марафона отправлена в комментарии. Спасибо всем за участие!
+        </div>
+    </div>
+</div>
+
+<!-- ИНТЕРАКТИВНОЕ УПРАВЛЕНИЕ ПРЕЗЕНТАЦИЕЙ -->
+<div class="presentation-controls">
+    <button onclick="changeSlide(-1)"><i class="fa-solid fa-arrow-left"></i> Назад</button>
+    <span class="slide-counter" id="slideCounter">Слайд 1 из 27</span>
+    <button onclick="changeSlide(1)">Вперед <i class="fa-solid fa-arrow-right"></i></button>
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = 27;
+
+    // Управление отображением слайдов
+    function updateSlideDisplay() {
+        const slides = document.querySelectorAll('.slide-container');
+        slides.forEach(slide => slide.classList.remove('active'));
+
+        const activeSlide = document.getElementById('slide' + currentSlide);
+        if (activeSlide) {
+            activeSlide.classList.add('active');
+        }
+
+        document.getElementById('slideCounter').innerText = `Слайд ${currentSlide} из ${totalSlides}`;
+        
+        // Перезапускать таймер, если вернулись на слайд 14 (Экватор)
+        if (currentSlide === 14) {
+            startTimer(300, document.querySelector('#timer'));
+        } else {
+            clearInterval(timerInterval);
+        }
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        if (currentSlide < 1) currentSlide = 1;
+        if (currentSlide > totalSlides) currentSlide = totalSlides;
+        updateSlideDisplay();
+    }
+
+    // Поддержка стрелок клавиатуры и пробела
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'ArrowRight' || event.key === 'Space') {
+            event.preventDefault();
+            changeSlide(1);
+        } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            changeSlide(-1);
+        }
+    });
+
+    // Логика таймера для слайда Экватора
+    let timerInterval;
+    function startTimer(duration, display) {
+        clearInterval(timerInterval);
+        let timer = duration, minutes, seconds;
+        timerInterval = setInterval(function () {
+            minutes = parseInt(timer / 60, 10);
+            seconds = parseInt(timer % 60, 10);
+
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            display.textContent = minutes + ":" + seconds;
+
+            if (--timer < 0) {
+                clearInterval(timerInterval);
+                display.textContent = "00:00";
+            }
+        }, 1000);
+    }
+</script>
+</body>
+</html>
